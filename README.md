@@ -128,6 +128,14 @@ Changes that need action in a package generated from an earlier template version
 
 ### Unreleased (after 0.1.0)
 
+- **Newer floors, and summary statistics with meds_summary_stats 0.1.0.** The dependencies are now
+  `meds-extract[download]>=0.9.2,<0.10` (the first release that reads `etl.cleanup_intermediates`) and
+  `sumeds>=0.6.10,<0.7` (`link_single_units`, `UnitComponentContract`); the synthetic-ETL workflow
+  gives MESSY-synth the same MEDS-Extract floor. `scripts/summary_stats.sh` pins `meds_summary_stats==0.1.0`,
+  whose baselines (stats schema 3) the comparison refuses to diff against 0.0.4's (schema 2): after
+  `copier update`, regenerate the baseline (`scripts/summary_stats.sh full --meds-dir $MEDS_OUTPUT_DIR`)
+  and `uv lock --upgrade-package meds-extract --upgrade-package sumeds`.
+
 - **The spec moved** from `src/<package>/configs/event_configs.yaml` to
   `src/<package>/event_configs.yaml`, where most MEDS ETLs keep it. The `MEDS_extract.pipelines`
   entry point changed from `<package>.configs:event_configs.yaml` to `<package>:event_configs.yaml`.

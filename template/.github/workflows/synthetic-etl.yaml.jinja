@@ -52,6 +52,7 @@ jobs:
         run: |
 {%- endraw %}
           uvx --python ${{ '{{' }} matrix.python-version {{ '}}' }} --from "MESSY_synth==0.1.1" \
+            --with "MEDS-extract>=0.9.2,<0.10" \
             MESSY-synth ./src/{{ package_name }}/event_configs.yaml -o raw_synthetic/ --explain
           uv run --locked meds-extract-run spec={{ dataset_name }} output_dir=./meds_synth \
             input_dir=raw_synthetic do_download=false
