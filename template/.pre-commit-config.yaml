@@ -39,7 +39,9 @@ repos:
     hooks:
       - id: prettier
         types: [yaml]
-        exclude: "environment.yaml"
+        # copier writes .copier-answers.yml (PyYAML's line wrapping, which prettier rewrites) and rewrites
+        # it on every `copier update`; the file says it must never be edited by hand.
+        exclude: "^(environment.yaml|.copier-answers.yml)$"
 
   # shell scripts linter
   - repo: https://github.com/shellcheck-py/shellcheck-py

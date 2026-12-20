@@ -4,6 +4,7 @@ pytest-copie's ``copie`` fixture renders this repository's template from ``HEAD`
 working tree, the working copy), so these tests exercise unreleased template changes on every PR.
 """
 
+import re
 import subprocess
 import tomllib
 
@@ -92,6 +93,15 @@ def test_render_defaults(copie):
 
     readme = (project_dir / "README.md").read_text()
     assert "## Breaking changes" in readme
+
+    # Formatters leave copier's answers file as copier writes it: a fresh render with a long answer
+    # (wrapped by PyYAML) would otherwise fail its first pre-commit run, and churn after every update.
+    hooks = {
+        hook["id"]: hook
+        for repo in yaml.safe_load((project_dir / ".pre-commit-config.yaml").read_text())["repos"]
+        for hook in repo["hooks"]
+    }
+    assert re.search(hooks["prettier"]["exclude"], ".copier-answers.yml")
 
 
 def test_render_with_demo(copie):
