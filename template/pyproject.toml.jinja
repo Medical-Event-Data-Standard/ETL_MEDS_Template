@@ -26,17 +26,19 @@ classifiers = [
 # `testing` extra (in the dev group below) holds the contract tests of tests/. Both are capped below
 # the next minor, because their 0.x minors are breaking (MESSY syntax, runner CLI, rules format):
 # raise them deliberately. MEDS-transforms, polars and hydra arrive through them at the versions
-# they fence.
+# they fence. MEDS-Extract 0.9.2 is the first release that reads `etl.cleanup_intermediates`; suMEDS
+# 0.6.9 adds `sumeds_link_unit_siblings`'s `link_single_units` option, and 0.6.10 the
+# `UnitComponentContract` the fleet's specs test their unit-suffixed codes with.
 dependencies = [
-    "meds-extract[download]>=0.9.1,<0.10",
-    "sumeds>=0.6.8,<0.7",
+    "meds-extract[download]>=0.9.2,<0.10",
+    "sumeds>=0.6.10,<0.7",
 ]
 
 [dependency-groups]
 # `shfmt-py` bundles the `shfmt` binary the `mdformat-shfmt` pre-commit hook shells out to.
 # `sumeds[testing]` adds `sumeds.testing`, whose contract tests and helpers tests/ use.
 dev = [
-    "sumeds[testing]>=0.6.8,<0.7",
+    "sumeds[testing]>=0.6.10,<0.7",
     "pre-commit~=3.8",
     "ruff>=0.11,<1.0",
     "pytest~=9.0",

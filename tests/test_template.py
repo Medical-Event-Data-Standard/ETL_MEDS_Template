@@ -88,6 +88,10 @@ def test_render_defaults(copie):
         assert "{%" not in text, f"Unrendered Jinja leaked into {name}.yaml"
     synthetic = (project_dir / ".github" / "workflows" / "synthetic-etl.yaml").read_text()
     assert '"MESSY_synth==0.1.1"' in synthetic
+    assert '--with "MEDS-extract>=0.9.2,<0.10"' in synthetic
+    assert (
+        'STATS_SPEC="meds_summary_stats==0.1.0"' in (project_dir / "scripts" / "summary_stats.sh").read_text()
+    )
     assert "./src/Test_DS_MEDS/event_configs.yaml" in synthetic
     assert "${{ matrix.python-version }}" in synthetic
 
